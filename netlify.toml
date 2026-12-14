@@ -1,3 +1,10 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+# Old CV URL still works
+[[redirects]]
+  from = "/resume.pdf"
+  to = "/Jan-Prchal-CV.pdf"
+  status = 301
+  force = true
