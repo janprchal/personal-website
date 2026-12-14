@@ -95,19 +95,20 @@ const skillGroups = [
   },
 ];
 
-// Link URLs aren't in the CV file; they come from the previous version of this page.
+// Link URLs aren't specified in Figma (plain label text) — sourced from
+// the real PDF CV instead.
 const projects = [
   {
-    title: 'EnviSoG, carbon footprint calculator',
-    dateRange: '2024 – present',
-    links: [{ label: 'Figma', href: 'https://www.figma.com/design/PfTie7bgEHj2id1tx6ww5P/EnviSoG' }],
-    description: 'Web app where companies report emissions under the GHG Protocol and ISO 14064. I designed the UX and the design system and develop the app. Vue.js, TypeScript.',
-  },
-  {
-    title: 'Enrian design system',
+    title: 'Design system',
     dateRange: '2016 – 2024',
     links: [{ label: 'tuts.janprchal.cz', href: 'https://tuts.janprchal.cz' }],
-    description: 'Design tokens, component library and documentation site, used by three internal products.',
+    description: 'I built the whole system myself: tokens, components, the utility layer, and the documentation site.',
+  },
+  {
+    title: 'EnviSoG',
+    dateRange: '2024 – Present',
+    links: [{ label: 'Figma', href: 'https://www.figma.com/design/PfTie7bgEHj2id1tx6ww5P/EnviSoG' }],
+    description: "A carbon-footprint calculator I'm building with friends at Envisog s.r.o. I designed the system myself. Happy to demo the app live.",
   },
   {
     title: 'Homeandstem',
@@ -116,7 +117,12 @@ const projects = [
       { label: 'Figma', href: 'https://www.figma.com/design/kFyEtVBYBwiAsJItoyxU2I/Homeandstem' },
       { label: 'GitHub', href: 'https://github.com/janprchal/homeandstem' },
     ],
-    description: 'App I designed and built with AI coding tools: I wrote the specifications and reviewed every output.',
+    description: 'I designed and coded this with Claude Code, directing the whole build myself. It shows how I run agentic development and guard output quality.',
+  },
+  {
+    title: 'Archive',
+    links: [{ label: 'Figma', href: 'https://www.figma.com/design/0hXATT8oVRMPsccMN8RPxK/Archiv' }],
+    description: 'Earlier design work, collected in one place.',
   },
   {
     title: 'Design manual',
