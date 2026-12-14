@@ -74,6 +74,17 @@ const { projectLogo, projectLogoAlt, projectTitle, roleDate } = Astro.props;
     color: var(--color-ink);
   }
 
+  /* 44px title + logo is wider than a 360px viewport. */
+  @media (max-width: 640px) {
+    .cs-hero__title {
+      font-size: var(--text-4xl);
+    }
+
+    .cs-hero__project-logo {
+      height: 40px;
+    }
+  }
+
   .cs-hero__role-date {
     font-family: var(--font-mono);
     font-size: var(--text-base);
