@@ -5,17 +5,15 @@ import WhatAndWhereSection from '../components/sections/WhatAndWhereSection.astr
 import TestimonialsSection from '../components/sections/TestimonialsSection.astro';
 import FeaturedProjectsSection from '../components/sections/FeaturedProjectsSection.astro';
 import Footer from '../components/Footer.astro';
+import Head from '../components/Head.astro';
 ---
 
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Jan Prchal | Frontend Developer</title>
-		<meta name="description" content="Jan Prchal, Frontend Developer and Designer. Ten-plus years building interfaces with Vue.js and Angular, designing them first." />
+		<Head
+			title="Jan Prchal | Design Engineer"
+			description="Design Engineer with more than ten years of experience. I design interfaces in Figma, build them in Vue.js, Angular and React, and maintain design systems."
+		/>
 	</head>
 	<body>
 		<Hero />
