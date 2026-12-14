@@ -28,20 +28,10 @@ const galleryImages = [
   },
 ].map((img, i) => ({ ...img, src: `/images/case-studies/envisog/browser-${i + 1}.png` }));
 
-// TODO(Honza): Problem: what pain points companies had before (no facts yet).
-// TODO(Honza): Key decisions: why a step-by-step wizard and this SCSS architecture.
-// TODO(Honza): Outcome: users, reports created, feedback, launch date.
-// TODO(Honza): Visit button removed (no live URL). Add it back when there is one.
-
 const roles = [
   { title: 'End-to-end product design', description: 'Designed the whole app in Figma: flows, screens, and the step-by-step calculator wizard.' },
   { title: 'Full frontend build', description: 'Built and shipped the entire frontend solo with Vue and Nuxt, from login to the multi-step calculator.' },
   { title: 'Styling & design system', description: 'Wrote the SCSS architecture (BEM and ITCSS) that keeps the UI consistent across the calculator steps.' },
-];
-
-const decisions = [
-  { title: 'A step-by-step calculator', description: 'The calculator is a wizard. Each step covers one source of emissions, such as heating, electricity or vehicles.' },
-  { title: 'One design system for every step', description: 'I designed the UX and the design system, and built the SCSS with BEM and ITCSS so the steps look and behave the same.' },
 ];
 
 const technologies = [
@@ -53,6 +43,8 @@ const technologies = [
   { name: 'BEM', dotColor: '#6366F1' },
   { name: 'ITCSS', dotColor: '#F43F5E' },
   { name: 'Figma', dotColor: '#A259FF' },
+  { name: 'Design Systems', dotColor: '#14B8A6' },
+  { name: 'Components', dotColor: '#3B82F6' },
 ];
 ---
 
@@ -72,8 +64,8 @@ const technologies = [
       <Gallery images={galleryImages} />
 
       <div class="cs-columns__role">
-        <RoleBlock eyebrow="PROBLEM" heading="What needed solving">
-          <p class="cs-paragraph">Companies have to report their emissions under the GHG Protocol and ISO 14064. EnviSoG is a web app that guides them through it, from energy use to company vehicles.</p>
+        <RoleBlock eyebrow="PROJECT" heading="What EnviSoG is">
+          <p class="cs-paragraph">A carbon-footprint calculator that guides companies through GHG Protocol and ISO 14064 emissions reporting, from energy use to company vehicles, to track and reduce their environmental impact.</p>
         </RoleBlock>
 
         <RoleBlock eyebrow="MY ROLE" heading="What I worked on">
@@ -87,22 +79,7 @@ const technologies = [
           </div>
         </RoleBlock>
 
-        <RoleBlock eyebrow="KEY DECISIONS" heading="How I approached it">
-          <div class="cs-points">
-            {decisions.map((item) => (
-              <div class="cs-point">
-                <h3 class="cs-point__title">{item.title}</h3>
-                <p class="cs-point__description">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </RoleBlock>
-
-        <RoleBlock eyebrow="OUTCOME" heading="What it led to">
-          <p class="cs-paragraph">The app has been in development since 2024. I continue to design and build it.</p>
-        </RoleBlock>
-
-        <RoleBlock eyebrow="TECH" heading="What I worked with">
+        <RoleBlock eyebrow="TECHNOLOGIES" heading="What I worked with">
           <div class="cs-tags">
             {technologies.map((tech) => <Tag dotColor={tech.dotColor}>{tech.name}</Tag>)}
           </div>

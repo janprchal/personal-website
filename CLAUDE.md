@@ -34,7 +34,7 @@ Standard Astro project — `npm run dev` (or `astro dev --background` /
   not the portfolio brand palette) threaded through as the `--cs-accent`
   CSS custom property, used by `RoleBlock`'s eyebrow marker, the case-study
   "My Role" point left-borders, the stat numbers, and the accent CTA
-  button. BuildingMinds has an extra "Outcome" stats block (70+
+  button. BuildingMinds has an extra "Beyond this app" stats block (70+
   components / 3 apps / 5 teams) and a 2-card testimonial pull-quote
   section that EnviSoG doesn't — both confirmed against Figma, not an
   oversight.
@@ -135,8 +135,7 @@ Standard Astro project — `npm run dev` (or `astro dev --background` /
 
 - The CV PDF is `public/Jan-Prchal-CV.pdf` (linked from `/cv`); `netlify.toml`
   redirects the old `/resume.pdf` to it.
-- EnviSoG has no "Visit" button (no live URL). Both case studies carry
-  `TODO(Honza)` comments for Problem / Key decisions / Outcome facts.
+- EnviSoG has no "Visit" button (no live URL).
 - Responsive behavior below the ~1440px design width hasn't been checked
   yet — everything so far has been verified at desktop width only.
 
