@@ -5,15 +5,43 @@ import RoleBlock from '../../components/RoleBlock.astro';
 import Tag from '../../components/Tag.astro';
 import Button from '../../components/Button.astro';
 
-const galleryImages = Array.from({ length: 5 }, (_, i) => ({
-  src: `/images/case-studies/envisog/browser-${i + 1}.png`,
-  alt: 'EnviSoG app screenshot',
-}));
+const galleryImages = [
+  {
+    alt: 'EnviSoG login screen with email and password fields and a blue login button. The interface is in Czech.',
+    caption: 'Login screen.',
+  },
+  {
+    alt: 'EnviSoG overview page with a table of reports and their status, and four report products shown as colored cards. The interface is in Czech.',
+    caption: 'Overview: existing reports and the available report products.',
+  },
+  {
+    alt: 'Heating step of the calculator with two cards of radio choices, fuel type and amount fields, and a dark sidebar listing the calculator steps.',
+    caption: 'Calculator step: heating.',
+  },
+  {
+    alt: 'Electricity step of the calculator with a consumption field, an emission factor switch and a toggle for renewable sources.',
+    caption: 'Calculator step: electricity.',
+  },
+  {
+    alt: 'Vehicles step of the calculator with two vehicle cards for type, count, fuel and distance, and a sidebar where finished steps show check marks.',
+    caption: 'Calculator step: vehicles, with finished steps marked in the sidebar.',
+  },
+].map((img, i) => ({ ...img, src: `/images/case-studies/envisog/browser-${i + 1}.png` }));
+
+// TODO(Honza): Problem: what pain points companies had before (no facts yet).
+// TODO(Honza): Key decisions: why a step-by-step wizard and this SCSS architecture.
+// TODO(Honza): Outcome: users, reports created, feedback, launch date.
+// TODO(Honza): Visit button removed (no live URL). Add it back when there is one.
 
 const roles = [
   { title: 'End-to-end product design', description: 'Designed the whole app in Figma: flows, screens, and the step-by-step calculator wizard.' },
   { title: 'Full frontend build', description: 'Built and shipped the entire frontend solo with Vue and Nuxt, from login to the multi-step calculator.' },
   { title: 'Styling & design system', description: 'Wrote the SCSS architecture (BEM and ITCSS) that keeps the UI consistent across the calculator steps.' },
+];
+
+const decisions = [
+  { title: 'A step-by-step calculator', description: 'The calculator is a wizard. Each step covers one source of emissions, such as heating, electricity or vehicles.' },
+  { title: 'One design system for every step', description: 'I designed the UX and the design system, and built the SCSS with BEM and ITCSS so the steps look and behave the same.' },
 ];
 
 const technologies = [
@@ -25,8 +53,6 @@ const technologies = [
   { name: 'BEM', dotColor: '#6366F1' },
   { name: 'ITCSS', dotColor: '#F43F5E' },
   { name: 'Figma', dotColor: '#A259FF' },
-  { name: 'Design Systems', dotColor: '#14B8A6' },
-  { name: 'Components', dotColor: '#3B82F6' },
 ];
 ---
 
@@ -46,8 +72,8 @@ const technologies = [
       <Gallery images={galleryImages} />
 
       <div class="cs-columns__role">
-        <RoleBlock eyebrow="PROJECT" heading="What EnviSoG is">
-          <p class="cs-paragraph">A carbon-footprint calculator that guides companies through GHG Protocol and ISO 14064 emissions reporting, from energy use to company vehicles, to track and reduce their environmental impact.</p>
+        <RoleBlock eyebrow="PROBLEM" heading="What needed solving">
+          <p class="cs-paragraph">Companies have to report their emissions under the GHG Protocol and ISO 14064. EnviSoG is a web app that guides them through it, from energy use to company vehicles.</p>
         </RoleBlock>
 
         <RoleBlock eyebrow="MY ROLE" heading="What I worked on">
@@ -61,14 +87,28 @@ const technologies = [
           </div>
         </RoleBlock>
 
-        <RoleBlock eyebrow="TECHNOLOGIES" heading="What I worked with">
+        <RoleBlock eyebrow="KEY DECISIONS" heading="How I approached it">
+          <div class="cs-points">
+            {decisions.map((item) => (
+              <div class="cs-point">
+                <h3 class="cs-point__title">{item.title}</h3>
+                <p class="cs-point__description">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </RoleBlock>
+
+        <RoleBlock eyebrow="OUTCOME" heading="What it led to">
+          <p class="cs-paragraph">The app has been in development since 2024. I continue to design and build it.</p>
+        </RoleBlock>
+
+        <RoleBlock eyebrow="TECH" heading="What I worked with">
           <div class="cs-tags">
             {technologies.map((tech) => <Tag dotColor={tech.dotColor}>{tech.name}</Tag>)}
           </div>
         </RoleBlock>
 
         <div class="cs-buttons">
-          <Button variant="outline" size="large" href="#" target="_blank" style="--btn-outline-color: var(--cs-accent);">Visit envisog &#8599;</Button>
           <Button variant="outline" size="large" href="/#contact">Get in touch</Button>
         </div>
       </div>

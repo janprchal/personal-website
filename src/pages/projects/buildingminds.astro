@@ -6,15 +6,43 @@ import Tag from '../../components/Tag.astro';
 import Button from '../../components/Button.astro';
 import TestimonialCard from '../../components/TestimonialCard.astro';
 
-const galleryImages = Array.from({ length: 5 }, (_, i) => ({
-  src: `/images/case-studies/buildingminds/browser-${i + 1}.png`,
-  alt: 'BuildingMinds app screenshot',
-}));
+const galleryImages = [
+  {
+    alt: 'Proxima home screen with assets under management, a selection overview, an asset type bar and four shortcuts to data collection, extracted invoices, extracted EPCs and retrofit plans.',
+    caption: 'Home screen: portfolio totals and onboarding shortcuts.',
+  },
+  {
+    alt: 'Proxima AI Chat with a list of recent chats on the left, a prompt field with a skill selector, and example questions about certificates and energy ratings.',
+    caption: 'AI Chat: questions about the building portfolio.',
+  },
+  {
+    alt: 'ESG reports page showing a tertiary decree report. Donut charts split buildings and area by landlord, tenant and mixed responsibility.',
+    caption: 'ESG reports: responsibility split by building count and area.',
+  },
+  {
+    alt: 'Data management page for one site, Berlin 01, with a photo of office towers, basic information fields and a map with the site address.',
+    caption: 'Data management: site details with address on a map.',
+  },
+  {
+    alt: 'Retrofit scenario comparison with a planned CapEx over time chart, a multi-scenario comparison table and a filters panel on the right.',
+    caption: 'Planning and forecasting: comparing retrofit scenarios.',
+  },
+].map((img, i) => ({ ...img, src: `/images/case-studies/buildingminds/browser-${i + 1}.png` }));
+
+// TODO(Honza): Problem: what was wrong before Proxima and the AI workflow (no facts yet).
+// TODO(Honza): Key decisions: why these choices (reasoning, alternatives, trade-offs).
+// TODO(Honza): Outcome: measurable results (adoption, time saved, fewer bugs). Only the 70+ / 3 / 5 figures are known.
 
 const roles = [
   { title: 'UI implementation', description: 'Turned Figma designs into production code across the dashboard, reporting, and planning tools.' },
   { title: 'Cross-team delivery', description: 'Worked in agile sprints with backend and design, from code review to shaping how the team worked.' },
   { title: 'Design input', description: 'Flagged UX gaps and shaped design decisions alongside implementation work.' },
+];
+
+const decisions = [
+  { title: 'One shared design system', description: 'Proxima is the shared Angular component library: 70+ components used by 3 apps across 5 teams. I mainly build and maintain it.' },
+  { title: 'Check what a change affects', description: 'Every change to Proxima reaches the whole application, so I check its impact before it ships.' },
+  { title: 'AI builds screens from the design system', description: 'With a colleague, I designed a workflow for building screens with AI. Components are documented in JSDoc and SassDoc. Every release generates an up-to-date overview. A /code-ui command builds a new view from the design and that overview.' },
 ];
 
 const technologies = [
@@ -24,10 +52,10 @@ const technologies = [
   { name: 'BEM', dotColor: '#6366F1' },
   { name: 'ITCSS', dotColor: '#F43F5E' },
   { name: 'Figma', dotColor: '#A259FF' },
-  { name: 'Design Systems', dotColor: '#14B8A6' },
-  { name: 'Components', dotColor: '#3B82F6' },
   { name: 'Storybook', dotColor: '#FF4785' },
-  { name: 'Angular Material', dotColor: '#3F51B5' },
+  { name: 'JSDoc', dotColor: '#14B8A6' },
+  { name: 'SassDoc', dotColor: '#CC6699' },
+  { name: 'Claude Code', dotColor: '#CC785C' },
 ];
 ---
 
@@ -38,7 +66,7 @@ const technologies = [
   projectLogo="/logos/buildingminds.svg"
   projectLogoAlt="BuildingMinds"
   projectTitle="BuildingMinds"
-  roleDate="Frontend Developer · 2024 – Present"
+  roleDate="Frontend Developer · 07/2024 – present"
   nextHref="/projects/envisog"
   nextLabel="Carbon Calculator"
 >
@@ -47,8 +75,8 @@ const technologies = [
       <Gallery images={galleryImages} />
 
       <div class="cs-columns__role">
-        <RoleBlock eyebrow="PROJECT" heading="What BuildingMinds is">
-          <p class="cs-paragraph">A SaaS platform for real estate asset managers: portfolio tracking, ESG reporting, and retrofit planning in one place.</p>
+        <RoleBlock eyebrow="PROBLEM" heading="What needed solving">
+          <p class="cs-paragraph">BuildingMinds is a SaaS platform for real estate asset managers: portfolio tracking, ESG reporting, and retrofit planning in one place. Its UI is shared by 3 apps across 5 teams that ship independently.</p>
         </RoleBlock>
 
         <RoleBlock eyebrow="MY ROLE" heading="What I worked on">
@@ -62,17 +90,22 @@ const technologies = [
           </div>
         </RoleBlock>
 
-        <RoleBlock eyebrow="TECHNOLOGIES" heading="What I worked with">
-          <div class="cs-tags">
-            {technologies.map((tech) => <Tag dotColor={tech.dotColor}>{tech.name}</Tag>)}
+        <RoleBlock eyebrow="KEY DECISIONS" heading="How I approached it">
+          <div class="cs-points">
+            {decisions.map((item) => (
+              <div class="cs-point">
+                <h3 class="cs-point__title">{item.title}</h3>
+                <p class="cs-point__description">{item.description}</p>
+              </div>
+            ))}
           </div>
         </RoleBlock>
 
-        <RoleBlock eyebrow="BEYOND THIS APP" heading="Also built the system it runs on">
-          <p class="cs-paragraph">Alongside this app, I designed, built, and maintain BuildingMinds' shared Angular component library: 50+ components, consumed by 3 apps across 5 teams. Keeping every team's UI consistent and non-breaking as they all shipped independently took more effort than the tooling itself.</p>
+        <RoleBlock eyebrow="OUTCOME" heading="What it led to">
+          <p class="cs-paragraph">Keeping every team's UI consistent and non-breaking while they all ship independently took more effort than the tooling itself.</p>
           <div class="cs-stats">
             <div class="cs-stat">
-              <span class="cs-stat__number">50+</span>
+              <span class="cs-stat__number">70+</span>
               <span class="cs-stat__label">COMPONENTS</span>
             </div>
             <div class="cs-stat">
@@ -83,6 +116,12 @@ const technologies = [
               <span class="cs-stat__number">5</span>
               <span class="cs-stat__label">TEAMS</span>
             </div>
+          </div>
+        </RoleBlock>
+
+        <RoleBlock eyebrow="TECH" heading="What I worked with">
+          <div class="cs-tags">
+            {technologies.map((tech) => <Tag dotColor={tech.dotColor}>{tech.name}</Tag>)}
           </div>
         </RoleBlock>
 

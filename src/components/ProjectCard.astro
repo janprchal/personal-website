@@ -13,18 +13,20 @@ interface Props {
   subtitle: string;
   description: string;
   technologies: Technology[];
-  href: string;
-  image: string;
-  imageAlt: string;
+  href?: string;
+  // External links (shown instead of "View details"); one button each.
+  links?: { label: string; href: string }[];
+  image?: string;
+  imageAlt?: string;
   logo: string;
   logoAlt: string;
 }
 
-const { title, subtitle, description, technologies, href, image, imageAlt, logo, logoAlt } = Astro.props;
+const { title, subtitle, description, technologies, href, links = [], image, imageAlt = '', logo, logoAlt } = Astro.props;
 ---
 
 <Card class="project-card">
-  <img class="project-card__image" src={image} alt={imageAlt} />
+  {image && <img class="project-card__image" src={image} alt={imageAlt} />}
   <div class="project-card__content">
     <div class="project-card__head">
       <img class="project-card__logo" src={logo} alt={logoAlt} />
@@ -40,7 +42,14 @@ const { title, subtitle, description, technologies, href, image, imageAlt, logo,
         {technologies.map((tech) => <Tag dotColor={tech.dotColor}>{tech.name}</Tag>)}
       </div>
     </div>
-    <Button variant="outline" href={href}>View details</Button>
+    {href && <Button variant="outline" href={href}>View details</Button>}
+    {links.length > 0 && (
+      <div class="project-card__links">
+        {links.map((link) => (
+          <Button variant="outline" href={link.href} target="_blank">{link.label} &#8599;</Button>
+        ))}
+      </div>
+    )}
   </div>
 </Card>
 
@@ -59,8 +68,15 @@ const { title, subtitle, description, technologies, href, image, imageAlt, logo,
   }
 
   /* Extra gap above the CTA only — see PositionCard.astro for the :global() gotcha. */
-  :global(.project-card__content > .btn) {
+  :global(.project-card__content > .btn),
+  :global(.project-card__content > .project-card__links) {
     margin-top: 8px;
+  }
+
+  .project-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .project-card__head {

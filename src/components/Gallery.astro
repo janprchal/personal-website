@@ -1,13 +1,16 @@
 ---
 interface Props {
-  images: { src: string; alt: string }[];
+  images: { src: string; alt: string; caption?: string }[];
 }
 const { images } = Astro.props;
 ---
 
 <div class="gallery">
   {images.map((img) => (
-    <img class="gallery__image" src={img.src} alt={img.alt} />
+    <figure class="gallery__item">
+      <img class="gallery__image" src={img.src} alt={img.alt} />
+      {img.caption && <figcaption class="gallery__caption">{img.caption}</figcaption>}
+    </figure>
   ))}
 </div>
 
@@ -18,9 +21,23 @@ const { images } = Astro.props;
     gap: 32px;
   }
 
+  .gallery__item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+  }
+
   .gallery__image {
     width: 100%;
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
+  }
+
+  .gallery__caption {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--leading-normal);
+    color: var(--color-muted);
   }
 </style>
