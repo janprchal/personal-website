@@ -36,49 +36,6 @@ import ProjectCard from '../ProjectCard.astro';
       logoAlt="EnviSoG"
     />
   </div>
-
-  <div class="featured-projects featured-projects--more">
-    <ProjectCard
-      title="Enrian design system"
-      subtitle="Enrian Partners · 2016 – 2024"
-      description="Design tokens, a component library and a documentation site. I created and documented it. Three internal products use it."
-      technologies={[
-        { name: 'Design tokens', dotColor: '#14B8A6' },
-        { name: 'SCSS', dotColor: '#CC6699' },
-        { name: 'Figma', dotColor: '#A259FF' },
-      ]}
-      links={[{ label: 'tuts.janprchal.cz', href: 'https://tuts.janprchal.cz' }]}
-      logo="/logos/enrian.svg"
-      logoAlt="Enrian Partners"
-    />
-    <ProjectCard
-      title="Homeandstem"
-      subtitle="2026"
-      description="An app I designed and built with AI coding tools. I wrote the specifications and reviewed every output."
-      technologies={[
-        { name: 'Claude Code', dotColor: '#CC785C' },
-        { name: 'Figma', dotColor: '#A259FF' },
-      ]}
-      links={[
-        { label: 'Figma', href: 'https://www.figma.com/design/kFyEtVBYBwiAsJItoyxU2I/Homeandstem' },
-        { label: 'GitHub', href: 'https://github.com/janprchal/homeandstem' },
-      ]}
-      logo="/logo.svg"
-      logoAlt=""
-    />
-    <ProjectCard
-      title="Design manual"
-      subtitle="design.janprchal.cz"
-      description="Typography and an SVG icon system."
-      technologies={[
-        { name: 'Typography', dotColor: '#3B82F6' },
-        { name: 'SVG icons', dotColor: '#F59E0B' },
-      ]}
-      links={[{ label: 'design.janprchal.cz', href: 'https://design.janprchal.cz' }]}
-      logo="/logo.svg"
-      logoAlt=""
-    />
-  </div>
 </Section>
 
 <style>
@@ -90,11 +47,5 @@ import ProjectCard from '../ProjectCard.astro';
   .featured-projects > :global(*) {
     flex: 1;
     min-width: 320px;
-  }
-  .featured-projects--more {
-    margin-top: 24px;
-  }
-  .featured-projects--more > :global(*) {
-    min-width: 280px;
   }
 </style>
