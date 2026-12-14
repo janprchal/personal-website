@@ -1,5 +1,6 @@
 ---
-// Shared <head> content: meta, Open Graph, Twitter. No og:image yet (none supplied).
+// Shared <head> content: meta, Open Graph, Twitter.
+// TODO(Honza): add og:image and twitter:image once an image exists.
 interface Props {
   title: string;
   description: string;
@@ -24,4 +25,3 @@ const url = new URL(Astro.url.pathname, Astro.site);
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<!-- TODO(Honza): add og:image and twitter:image once an image exists. -->

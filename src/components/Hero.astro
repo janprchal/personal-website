@@ -15,12 +15,15 @@ import Button from './Button.astro';
 
     <div class="hero__headline-wrap">
       <span class="hero__underline" data-hero-underline aria-hidden="true"></span>
-      <h1 class="hero__headline" data-hero-headline>Frontend Developer</h1>
+      <h1 class="hero__headline" data-hero-headline>Design Engineer</h1>
     </div>
 
-    <p class="hero__bio" data-hero-subtext>
-      Ten-plus years building interfaces with Vue.js and Angular, designing them first. I take products from Figma mockups through to production TypeScript, HTML, and CSS.
+    <div class="hero__text" data-hero-subtext>
+    <p class="hero__bio">
+      More than ten years of experience. I design interfaces in Figma and build them myself in Vue.js, Angular and React, from Figma mockups to production code. I also maintain design systems.
     </p>
+    <p class="hero__availability">Open to remote roles in the EU</p>
+    </div>
 
     <div class="hero__cta" data-hero-cta>
       <Button variant="filled" size="large" href="#projects">View projects</Button>
@@ -119,7 +122,7 @@ import Button from './Button.astro';
     position: relative;
     font-family: var(--font-heading);
     font-weight: 700;
-    /* fluid so "Frontend Developer" never wraps to 2 lines and breaks the underline */
+    /* fluid so "Design Engineer" never wraps to 2 lines and breaks the underline */
     font-size: clamp(1.6rem, 8vw, var(--text-hero));
     line-height: var(--leading-snug);
     color: var(--color-ink);
@@ -131,6 +134,19 @@ import Button from './Button.astro';
     font-size: var(--text-md);
     line-height: var(--leading-normal);
     color: var(--color-muted);
+  }
+
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hero__availability {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-ink);
   }
 
   .hero__cta {
