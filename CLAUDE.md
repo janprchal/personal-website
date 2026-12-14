@@ -34,7 +34,7 @@ Standard Astro project — `npm run dev` (or `astro dev --background` /
   not the portfolio brand palette) threaded through as the `--cs-accent`
   CSS custom property, used by `RoleBlock`'s eyebrow marker, the case-study
   "My Role" point left-borders, the stat numbers, and the accent CTA
-  button. BuildingMinds has an extra "Beyond this app" stats block (50+
+  button. BuildingMinds has an extra "Outcome" stats block (70+
   components / 3 apps / 5 teams) and a 2-card testimonial pull-quote
   section that EnviSoG doesn't — both confirmed against Figma, not an
   oversight.
@@ -72,12 +72,8 @@ Standard Astro project — `npm run dev` (or `astro dev --background` /
   See the file's own header comment for exactly what changed (underline is
   now a real rectangle animated via `scaleX`, not a `background-size`
   sweep; GSAP is an npm dependency now, not a CDN `<script>` tag). The
-  rotating-role carousel ("Frontend Developer" ↔ "Designer", yellow ↔
-  green underline) IS ported, not dropped — an earlier note here claimed
-  it was cut based on one homepage duplicate showing only one role, but the
-  other duplicate independently shows the other role as its own live
-  state; confirmed with the user 2026-08-19 that both are real rotation
-  states, not evidence of a cut feature.
+  rotating-role carousel was removed when the hero title became the fixed
+  "Design Engineer" (see git history).
 - `public/logo.svg` — the logo mark, copied as-is from
   `legacy-site/img/logo.svg` (deliberately NOT re-exported from Figma node
   `4:18` — that raw export carries the documented oversized 720x720
@@ -137,12 +133,10 @@ Standard Astro project — `npm run dev` (or `astro dev --background` /
 
 ## Known placeholders / follow-ups
 
-- `Header`'s "My resume" button and `Footer`'s "CV" link both point to
-  `/resume.pdf`, which doesn't exist yet — needs the real file dropped into
-  `public/`.
-- Case-study "Visit buildingminds ↗" / "Visit envisog ↗" buttons link to
-  `https://buildingminds.com` and `#` respectively — the EnviSoG one needs
-  a real URL.
+- The CV PDF is `public/Jan-Prchal-CV.pdf` (linked from `/cv`); `netlify.toml`
+  redirects the old `/resume.pdf` to it.
+- EnviSoG has no "Visit" button (no live URL). Both case studies carry
+  `TODO(Honza)` comments for Problem / Key decisions / Outcome facts.
 - Responsive behavior below the ~1440px design width hasn't been checked
   yet — everything so far has been verified at desktop width only.
 
