@@ -5,22 +5,35 @@ import PositionCard from '../PositionCard.astro';
 
 const skillGroups = [
   {
-    label: 'Languages',
+    label: 'Design',
     tags: [
-      { name: 'JavaScript', dotColor: '#F7DF1E' },
-      { name: 'TypeScript', dotColor: '#3178C6' },
-      { name: 'HTML', dotColor: '#E34F26' },
-      { name: 'CSS', dotColor: '#264DE4' },
+      { name: 'Figma', dotColor: '#A259FF' },
+      { name: 'UI design', dotColor: '#3B82F6' },
+      { name: 'Prototyping', dotColor: '#F59E0B' },
+      { name: 'Design-to-code handoff', dotColor: '#14B8A6' },
+    ],
+  },
+  {
+    label: 'Design systems',
+    tags: [
+      { name: 'Component libraries', dotColor: '#3B82F6' },
+      { name: 'Design tokens', dotColor: '#14B8A6' },
+      { name: 'Storybook', dotColor: '#FF4785' },
+      { name: 'Documentation', dotColor: '#F59E0B' },
     ],
   },
   {
     label: 'Frontend',
     tags: [
+      { name: 'TypeScript', dotColor: '#3178C6' },
+      { name: 'JavaScript', dotColor: '#F7DF1E' },
       { name: 'Vue.js', dotColor: '#4FC08D' },
       { name: 'Nuxt', dotColor: '#00DC82' },
       { name: 'Pinia', dotColor: '#FFD359' },
       { name: 'Angular', dotColor: '#DD0031' },
-      { name: 'Angular Material', dotColor: '#3F51B5' },
+      { name: 'React', dotColor: '#61DAFB' },
+      { name: 'HTML', dotColor: '#E34F26' },
+      { name: 'CSS', dotColor: '#264DE4' },
       { name: 'SCSS', dotColor: '#CC6699' },
       { name: 'BEM', dotColor: '#6366F1' },
       { name: 'ITCSS', dotColor: '#F43F5E' },
@@ -28,20 +41,29 @@ const skillGroups = [
     ],
   },
   {
-    label: 'Design',
+    label: 'Accessibility',
     tags: [
-      { name: 'Figma', dotColor: '#A259FF' },
-      { name: 'Design Systems', dotColor: '#14B8A6' },
-      { name: 'Components', dotColor: '#3B82F6' },
-      { name: 'Prototyping', dotColor: '#F59E0B' },
-      { name: 'Storybook', dotColor: '#FF4785' },
+      { name: 'Mobile-first', dotColor: '#14B8A6' },
+      { name: 'WAI-ARIA', dotColor: '#3B82F6' },
     ],
   },
   {
-    label: 'Tooling',
+    label: 'AI',
+    tags: [
+      { name: 'Claude Code', dotColor: '#CC785C' },
+      { name: 'Pi harness', dotColor: '#F59E0B' },
+      { name: 'MCP', dotColor: '#3B82F6' },
+      { name: 'Custom skills and agents', dotColor: '#14B8A6' },
+    ],
+  },
+  {
+    label: 'Tools',
     tags: [
       { name: 'Git', dotColor: '#F05032' },
-      { name: 'Claude Code', dotColor: '#CC785C' },
+      { name: 'Jest', dotColor: '#C21325' },
+      { name: 'REST APIs', dotColor: '#3B82F6' },
+      { name: 'Agile / Scrum', dotColor: '#F59E0B' },
+      { name: 'Code review', dotColor: '#14B8A6' },
     ],
   },
 ];
@@ -81,16 +103,16 @@ const skillGroups = [
     <div class="wnw__positions" id="experience">
       <PositionCard
         role="Frontend Developer"
-        dates="2024 - Present"
-        description={"Developed frontend features using <strong>Angular (v18+)</strong> and <strong>TypeScript</strong>, including <strong>standalone components</strong> and <strong>signals</strong>. <strong>Implemented UI/UX designs</strong> and contributed to the design process.\nJoined code reviews and agile sprints."}
+        dates="07/2024 – present"
+        description={"Build and maintain the <strong>Proxima design system</strong> (70+ components). Every change reaches the whole application.\nDesigned a workflow with a colleague where <strong>AI builds screens</strong> from the design system.\nTurn UI designs into <strong>Angular (v18+)</strong> and <strong>TypeScript</strong> screens."}
         company="BuildingMinds"
         logo="/logos/buildingminds.svg"
         logoAlt="BuildingMinds"
       />
       <PositionCard
-        role="Frontend Designer"
-        dates="2016 - 2024"
-        description="Worked on multiple projects for clients across Tech, Banking, Telco, and Insurance, including Zurich, Nedbank, T-Mobile, Molo Finance, and more. Used Vue.js, Figma, SCSS, and JavaScript to design and implement responsive web interfaces."
+        role="Frontend Developer & Designer"
+        dates="11/2016 – 06/2024"
+        description={"Created and documented the company <strong>design system</strong>, used by three internal products.\nDesigned UIs in Figma and built responsive, mobile-first web apps in <strong>Vue.js</strong>, <strong>TypeScript</strong> and <strong>SCSS</strong>.\nClients in banking, insurance and telecom."}
         company="Enrian Partners"
         logo="/logos/enrian.svg"
         logoAlt="Enrian Partners"
