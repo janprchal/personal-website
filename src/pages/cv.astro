@@ -13,105 +13,101 @@ import Head from '../components/Head.astro';
 const experience = [
   {
     role: 'Frontend Developer',
-    dates: '07/2024 – Present',
+    dates: '07/2024 – present',
     company: 'BuildingMinds · Berlin, remote',
-    description: 'Developed frontend features using Angular (v18+) and TypeScript, including standalone components and signals. Implemented UI/UX designs and contributed to the design process. Took part in code reviews and agile sprints.',
+    description: 'SaaS platform for real estate asset managers: portfolio tracking, ESG reporting and retrofit planning.\nI mainly build and maintain the Proxima design system (70+ components). Every change reaches the whole application, so I always check what it affects.\nWith a colleague, designed a workflow for building screens with AI from the design system. Components are documented in JSDoc and SassDoc, every release generates an up-to-date overview, and a /code-ui command builds a new view from the design and that overview.\nWork with UX and product on UI designs and turn them into working screens in Angular (v18+) and TypeScript.\nDo code reviews and work in agile sprints.',
   },
   {
     role: 'Frontend Developer & Designer',
     dates: '11/2016 – 06/2024',
     company: 'Enrian Partners · Prague',
-    description: "Designed and built applications and websites for 7 clients across banking, insurance, and telco, including Komerční banka, UniCredit, Tatra banka, Zurich, Nedbank, T-Mobile, and Molo Finance, often shipping several applications per client.\nCreated the company's design system (SCSS, ITCSS, BEM) with a utility layer generated from design tokens, deployed on 3 internal products. Documented at tuts.janprchal.cz.\nWorked daily with client teams (stand-ups, Slack, Teams) and validated designs directly with product owners and users.\nBuilt UIs in Vue and TypeScript, wrote templates in Latte, Smarty, and Pug, and designed everything in Figma.",
+    description: 'Created and documented the company design system: design tokens, component library and documentation site (tuts.janprchal.cz), used by three internal products.\nDesigned UIs and prototypes in Figma and built them as responsive, mobile-first web apps in Vue.js, TypeScript and SCSS.\nClients in banking, insurance and telecom, including Komerční banka, UniCredit, Tatra banka, Zurich, Nedbank, T-Mobile and Molo Finance.\nValidated designs directly with product owners and users.',
   },
   {
-    role: 'Frontend Developer',
-    dates: '03/2016 – 11/2016',
-    company: 'Rohlik.cz · Prague',
-    description: 'E-commerce redesign for a leading Czech online grocer, using Nette, Latte, SCSS/BEM, and jQuery.',
-  },
-  {
-    role: 'Web Developer',
-    dates: '07/2015 – 09/2015',
-    company: 'FG Forrest · Prague',
-    description: 'Built websites for ČEZ, a major energy utility, using HTML, Less, jQuery, and Freemarker.',
-  },
-  {
-    role: 'Frontend Developer',
-    dates: '11/2014 – 06/2015',
-    company: 'PragueBest · Prague',
-    description: 'Built websites for clients including Teta Drogerie, Neckermann, Globus, and Honda.',
-  },
-  {
-    role: 'Web Coder',
-    dates: '04/2014 – 10/2014',
-    company: 'Tarsago Media Group · Prague',
-    description: 'Built sales websites and microsites using HTML, CSS (SCSS), and JavaScript (jQuery).',
-  },
-  {
-    role: 'Web Coder / Designer',
-    dates: '06/2012 – 03/2014',
-    company: 'EMTC Czech · Prague',
-    description: 'Built HTML templates for Nette, responsive websites, and HTML e-mails, styled with CSS (SCSS) and enhanced with JavaScript (jQuery), with designs in Photoshop.',
+    role: 'Earlier experience',
+    dates: '2012 – 2016',
+    company: 'Rohlik.cz, FG Forrest (websites for ČEZ), PragueBest, Tarsago Media Group, EMTC Czech',
+    description: 'Frontend development and web design.',
   },
 ];
 
 const skillGroups = [
   {
-    label: 'Languages',
+    label: 'Design',
     tags: [
-      { name: 'JavaScript', dotColor: '#F7DF1E' },
-      { name: 'TypeScript', dotColor: '#3178C6' },
-      { name: 'HTML', dotColor: '#E34F26' },
-      { name: 'CSS', dotColor: '#264DE4' },
+      { name: 'Figma', dotColor: '#A259FF' },
+      { name: 'UI design', dotColor: '#3B82F6' },
+      { name: 'Prototyping', dotColor: '#F59E0B' },
+      { name: 'Design-to-code handoff', dotColor: '#14B8A6' },
+    ],
+  },
+  {
+    label: 'Design systems',
+    tags: [
+      { name: 'Component libraries', dotColor: '#3B82F6' },
+      { name: 'Design tokens', dotColor: '#14B8A6' },
+      { name: 'Storybook', dotColor: '#FF4785' },
+      { name: 'Documentation', dotColor: '#F59E0B' },
     ],
   },
   {
     label: 'Frontend',
     tags: [
-      { name: 'Vue.js', dotColor: '#4FC08D' },
+      { name: 'TypeScript', dotColor: '#3178C6' },
+      { name: 'JavaScript', dotColor: '#F7DF1E' },
+      { name: 'Vue.js (Vue 3, Composition API)', dotColor: '#4FC08D' },
       { name: 'Nuxt', dotColor: '#00DC82' },
       { name: 'Pinia', dotColor: '#FFD359' },
-      { name: 'Angular', dotColor: '#DD0031' },
-      { name: 'Angular Material', dotColor: '#3F51B5' },
+      { name: 'Angular (v18+)', dotColor: '#DD0031' },
+      { name: 'React', dotColor: '#61DAFB' },
+      { name: 'HTML', dotColor: '#E34F26' },
+      { name: 'CSS', dotColor: '#264DE4' },
       { name: 'SCSS', dotColor: '#CC6699' },
       { name: 'BEM', dotColor: '#6366F1' },
       { name: 'ITCSS', dotColor: '#F43F5E' },
-      { name: 'GSAP', dotColor: '#0AE448' },
     ],
   },
   {
-    label: 'Design',
+    label: 'Responsive design and accessibility',
     tags: [
-      { name: 'Figma', dotColor: '#A259FF' },
-      { name: 'Design Systems', dotColor: '#14B8A6' },
-      { name: 'Components', dotColor: '#3B82F6' },
-      { name: 'Prototyping', dotColor: '#F59E0B' },
-      { name: 'Storybook', dotColor: '#FF4785' },
+      { name: 'Mobile-first', dotColor: '#14B8A6' },
+      { name: 'WAI-ARIA', dotColor: '#3B82F6' },
     ],
   },
   {
-    label: 'Tooling',
+    label: 'AI',
+    tags: [
+      { name: 'Claude Code', dotColor: '#CC785C' },
+      { name: 'Pi harness', dotColor: '#F59E0B' },
+      { name: 'MCP', dotColor: '#3B82F6' },
+      { name: 'Custom skills and agents', dotColor: '#14B8A6' },
+    ],
+  },
+  {
+    label: 'Tools and ways of working',
     tags: [
       { name: 'Git', dotColor: '#F05032' },
-      { name: 'Claude Code', dotColor: '#CC785C' },
+      { name: 'Jest', dotColor: '#C21325' },
+      { name: 'REST APIs', dotColor: '#3B82F6' },
+      { name: 'Agile / Scrum', dotColor: '#F59E0B' },
+      { name: 'Code review', dotColor: '#14B8A6' },
     ],
   },
 ];
 
-// Link URLs aren't specified in Figma (plain label text) — sourced from
-// the real PDF CV instead.
+// Link URLs aren't in the CV file; they come from the previous version of this page.
 const projects = [
   {
-    title: 'Design system',
-    dateRange: '2016 – 2024',
-    links: [{ label: 'tuts.janprchal.cz', href: 'https://tuts.janprchal.cz' }],
-    description: 'I built the whole system myself: tokens, components, the utility layer, and the documentation site.',
+    title: 'EnviSoG, carbon footprint calculator',
+    dateRange: '2024 – present',
+    links: [{ label: 'Figma', href: 'https://www.figma.com/design/PfTie7bgEHj2id1tx6ww5P/EnviSoG' }],
+    description: 'Web app where companies report emissions under the GHG Protocol and ISO 14064. I designed the UX and the design system and develop the app. Vue.js, TypeScript.',
   },
   {
-    title: 'EnviSoG',
-    dateRange: '2024 – Present',
-    links: [{ label: 'Figma', href: 'https://www.figma.com/design/PfTie7bgEHj2id1tx6ww5P/EnviSoG' }],
-    description: "A carbon-footprint calculator I'm building with friends at Envisog s.r.o. I designed the system myself. Happy to demo the app live.",
+    title: 'Enrian design system',
+    dateRange: '2016 – 2024',
+    links: [{ label: 'tuts.janprchal.cz', href: 'https://tuts.janprchal.cz' }],
+    description: 'Design tokens, component library and documentation site, used by three internal products.',
   },
   {
     title: 'Homeandstem',
@@ -120,12 +116,7 @@ const projects = [
       { label: 'Figma', href: 'https://www.figma.com/design/kFyEtVBYBwiAsJItoyxU2I/Homeandstem' },
       { label: 'GitHub', href: 'https://github.com/janprchal/homeandstem' },
     ],
-    description: 'I designed and coded this with Claude Code, directing the whole build myself. It shows how I run agentic development and guard output quality.',
-  },
-  {
-    title: 'Archive',
-    links: [{ label: 'Figma', href: 'https://www.figma.com/design/0hXATT8oVRMPsccMN8RPxK/Archiv' }],
-    description: 'Earlier design work, collected in one place.',
+    description: 'App I designed and built with AI coding tools: I wrote the specifications and reviewed every output.',
   },
   {
     title: 'Design manual',
@@ -147,7 +138,7 @@ const projects = [
 
     <section class="cv-summary">
       <p class="cv-summary__text">
-        Ten-plus years building interfaces with Vue.js and Angular, designing them first. I take products from Figma mockups through to production TypeScript, HTML, and CSS.
+        Designer and frontend developer with more than ten years of experience. I design interfaces in Figma and build them myself in Vue.js, Angular, React and TypeScript, so very little gets lost between design and code. Design systems are my main focus: I created and documented the company design system at Enrian Partners, used by three products, and I now maintain the Proxima design system at BuildingMinds. I use AI coding tools every day and have set up a workflow where AI builds screens directly from our design system. Clients have included Komerční banka, UniCredit, Zurich and T-Mobile.
       </p>
     </section>
 
@@ -203,12 +194,12 @@ const projects = [
       <div class="cv-education">
         <div class="cv-education__col">
           <span class="cv-education__label">EDUCATION</span>
-          <p class="cv-education__text">Secondary technical school - electrical engineering, specialization in computer systems &middot; 2002 - 2006</p>
+          <p class="cv-education__text">Secondary technical school of electrical engineering, Computer Systems &middot; 2002 – 2006</p>
         </div>
         <div class="cv-education__col">
           <span class="cv-education__label">LANGUAGES</span>
           <p class="cv-education__text">Czech: native</p>
-          <p class="cv-education__text">English: intermediate, used daily at work</p>
+          <p class="cv-education__text">English: professional working proficiency, used daily at work</p>
         </div>
       </div>
     </section>
